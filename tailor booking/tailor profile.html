@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Tailors | TailorBooking</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8f5ef;
+    color: #17243a;
+}
+
+header {
+    background: #17243a;
+    color: white;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #d4b978;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+    margin-left: 18px;
+}
+
+.heading {
+    text-align: center;
+    padding: 45px 15px 25px;
+}
+
+.heading h1 {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.heading p {
+    color: #777;
+}
+
+.tailor-container {
+    max-width: 1100px;
+    margin: 25px auto 60px;
+    padding: 0 20px;
+}
+
+.tailor-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.tailor-card {
+    background: white;
+    padding: 27px;
+    border-radius: 12px;
+    box-shadow: 0 7px 25px #00000010;
+}
+
+.tailor-card h2 {
+    font-family: Georgia, serif;
+    margin-bottom: 17px;
+}
+
+.tailor-card p {
+    margin: 12px 0;
+    color: #555;
+    line-height: 1.5;
+}
+
+.tailor-card strong {
+    color: #17243a;
+}
+
+.available {
+    color: #16834a;
+    font-weight: bold;
+}
+
+.busy {
+    color: #c0392b;
+    font-weight: bold;
+}
+
+.price {
+    color: #ad8d49;
+    font-weight: bold;
+}
+
+.empty {
+    text-align: center;
+    padding: 40px;
+    background: white;
+    border-radius: 10px;
+}
+
+footer {
+    background: #17243a;
+    color: white;
+    text-align: center;
+    padding: 23px;
+}
+
+@media(max-width:650px) {
+    .tailor-grid {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .heading h1 {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Tailor<span>Booking.</span></div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="orders.html">My Orders</a>
+    </nav>
+</header>
+
+<section class="heading">
+    <h1>Meet Our Expert Tailors</h1>
+    <p>Choose the right tailor for your perfect stitching experience.</p>
+</section>
+
+<div class="tailor-container">
+    <div class="tailor-grid" id="tailorGrid"></div>
+</div>
+
+<footer>
+    © 2026 TailorBooking. All Rights Reserved.
+</footer>
+
+<script>
+const tailors = JSON.parse(
+    localStorage.getItem("tailorProfiles") || "[]"
+);
+
+const grid = document.getElementById("tailorGrid");
+
+if (tailors.length === 0) {
+
+    grid.innerHTML = `
+        <div class="empty">
+            <h2>No Tailors Registered Yet</h2>
+            <p>Please check again later.</p>
+        </div>
+    `;
+
+} else {
+
+    tailors.forEach(tailor => {
+
+        const card = document.createElement("div");
+        card.className = "tailor-card";
+
+        const statusClass =
+            tailor.availability === "Available"
+            ? "available" : "busy";
+
+        const details = [
+            ["Phone", tailor.phone],
+            ["Email", tailor.email],
+            ["Experience", tailor.experience + " years"],
+            ["Specialization", tailor.specialization],
+            ["Location", tailor.location],
+            ["Starting Price", "₹" + tailor.price]
+        ];
+
+        const heading = document.createElement("h2");
+        heading.textContent = tailor.name;
+        card.appendChild(heading);
+
+        details.forEach(([label, value]) => {
+            const p = document.createElement("p");
+            const strong = document.createElement("strong");
+            strong.textContent = label + ": ";
+            p.appendChild(strong);
+            p.appendChild(document.createTextNode(value || "-"));
+            card.appendChild(p);
+        });
+
+        const status = document.createElement("p");
+        const statusLabel = document.createElement("strong");
+        statusLabel.textContent = "Availability: ";
+
+        const statusValue = document.createElement("span");
+        statusValue.className = statusClass;
+        statusValue.textContent = tailor.availability;
+
+        status.appendChild(statusLabel);
+        status.appendChild(statusValue);
+        card.appendChild(status);
+
+        const about = document.createElement("p");
+        about.textContent =
+            "About: " + (tailor.about || "Not provided");
+        card.appendChild(about);
+
+        grid.appendChild(card);
+    });
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Book Appointment | TailorBooking</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8f5ef;
+    color: #17243a;
+}
+
+.navbar {
+    background: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 12px #00000010;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #17243a;
+    text-decoration: none;
+}
+
+.logo span, footer span {
+    color: #b69a5a;
+}
+
+nav a {
+    text-decoration: none;
+    color: #17243a;
+    margin: 0 14px;
+    font-weight: 600;
+}
+
+.btn {
+    background: #17243a;
+    color: white;
+    padding: 12px 23px;
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.booking-header {
+    text-align: center;
+    padding: 55px 20px 25px;
+}
+
+.eyebrow {
+    color: #ad8d49;
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.booking-header h1 {
+    font-family: Georgia, serif;
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.booking-header p {
+    color: #777;
+    line-height: 1.7;
+}
+
+.booking-container {
+    max-width: 850px;
+    margin: 25px auto 65px;
+    padding: 40px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 10px 35px #17243a12;
+}
+
+.booking-container h2 {
+    font-family: Georgia, serif;
+    margin-bottom: 10px;
+    font-size: 26px;
+}
+
+.description {
+    color: #777;
+    margin-bottom: 30px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.form-group.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    background: #fff;
+    color: #17243a;
+    outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #b69a5a;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+.submit-btn {
+    grid-column: 1 / -1;
+    background: #17243a;
+    color: white;
+    border: none;
+    padding: 16px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.submit-btn:hover {
+    background: #b69a5a;
+}
+
+.note {
+    text-align: center;
+    color: #888;
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+footer {
+    background: #17243a;
+    color: white;
+    text-align: center;
+    padding: 25px;
+}
+
+@media(max-width: 650px) {
+    .navbar {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav a {
+        margin: 0 6px;
+        font-size: 13px;
+    }
+
+    .booking-container {
+        margin: 20px 15px 40px;
+        padding: 25px 18px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full, .submit-btn {
+        grid-column: 1;
+    }
+
+    .booking-header h1 {
+        font-size: 32px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">
+        Tailor<span>Booking.</span>
+    </a>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="index.html#services">Services</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="orders.html">My Orders</a>
+    </nav>
+
+    <a href="login.html" class="btn">Login</a>
+</header>
+
+<section class="booking-header">
+    <p class="eyebrow">YOUR STYLE, YOUR CHOICE</p>
+    <h1>Book an Appointment</h1>
+    <p>Schedule your tailoring appointment with us.</p>
+</section>
+
+<div class="booking-container">
+
+    <h2>Appointment Details</h2>
+    <p class="description">
+        Fill in your details to book your perfect tailoring experience.
+    </p>
+
+    <form id="bookingForm" class="form-grid">
+
+        <div class="form-group">
+            <label>Customer Name</label>
+            <input type="text" id="customerName"
+                   placeholder="Enter your full name" required>
+        </div>
+
+        <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" id="customerEmail"
+                   placeholder="Enter your email" required>
+        </div>
+
+        <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="customerPhone"
+                   pattern="[0-9]{10}" maxlength="10"
+                   placeholder="10-digit mobile number" required>
+        </div>
+
+        <div class="form-group">
+            <label>Tailoring Category</label>
+            <select id="category" required>
+                <option value="">Select Category</option>
+                <option>Women's Wear</option>
+                <option>Men's Wear</option>
+                <option>Alterations</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Select Service</label>
+            <select id="service" required>
+                <option value="">Select Service</option>
+                <option>Blouse Stitching</option>
+                <option>Kurti Stitching</option>
+                <option>Chudidar Stitching</option>
+                <option>Shirt Stitching</option>
+                <option>Pant Stitching</option>
+                <option>Dress Stitching</option>
+                <option>Clothing Alterations</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Select Tailor</label>
+            <select id="selectedTailor" required>
+        <option value="">Choose Available Tailor</option>
+        </select>
+         </div>
+
+        <div class="form-group">
+            <label>Appointment Date</label>
+            <input type="date" id="appointmentDate" required>
+        </div>
+
+        <div class="form-group">
+            <label>Preferred Time</label>
+            <input type="time" id="appointmentTime" required>
+        </div>
+
+        <div class="form-group full">
+            <label>Additional Requirements</label>
+            <textarea id="requirements"
+                placeholder="Enter your measurements or special requirements"></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">
+            Confirm Booking →
+        </button>
+
+    </form>
+
+    <p class="note">
+        Thank you for choosing TailorBooking!
+    </p>
+
+</div>
+
+<footer>
+    <p>© 2026 Tailor<span>Booking.</span> All Rights Reserved.</p>
+</footer>
+
+<script>
+const dateInput = document.getElementById("appointmentDate");
+
+const today = new Date();
+const localToday = new Date(
+    today.getTime() - today.getTimezoneOffset() * 60000
+).toISOString().split("T")[0];
+
+dateInput.min = localToday;
+
+document.getElementById("bookingForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const booking = {
+        id: "TB-" + Date.now(),
+        name: document.getElementById("customerName").value.trim(),
+        email: document.getElementById("customerEmail").value.trim(),
+        phone: document.getElementById("customerPhone").value.trim(),
+        category: document.getElementById("category").value,
+        service: document.getElementById("service").value,
+        tailorId: document.getElementById("selectedTailor").value,
+        tailorName: availableTailors.find(t => t.id === document.getElementById("selectedTailor").value)?.name || "",
+        date: dateInput.value,
+        time: document.getElementById("appointmentTime").value,
+        requirements: document.getElementById("requirements").value.trim(),
+        status: "Pending"
+    };
+
+    const bookings = JSON.parse(
+        localStorage.getItem("tailorBookings") || "[]"
+    );
+
+    bookings.push(booking);
+
+    localStorage.setItem(
+        "tailorBookings",
+        JSON.stringify(bookings)
+    );
+
+    alert("Booking successful! Your Order ID is " + booking.id);
+
+    this.reset();
+    alert("Boooking submitted successfully!");
+    window.location.href = "measurements.html";
+});
+</script>
+    alter("Boooking submitted successfully!"):
+
+
+</body>
+</html>

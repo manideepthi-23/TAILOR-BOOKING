@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tailor Registration | TailorBooking</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8f5ef;
+    color: #17243a;
+}
+
+header {
+    background: #17243a;
+    color: white;
+    padding: 22px 7%;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+header span {
+    color: #d4b978;
+}
+
+.container {
+    max-width: 800px;
+    margin: 45px auto;
+    background: white;
+    padding: 35px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px #00000010;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    margin-bottom: 12px;
+}
+
+.description {
+    color: #777;
+    margin-bottom: 28px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input, select, textarea {
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    font-size: 14px;
+    width: 100%;
+}
+
+textarea {
+    min-height: 90px;
+}
+
+button {
+    grid-column: 1 / -1;
+    padding: 15px;
+    background: #17243a;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #b69a5a;
+}
+
+@media(max-width:600px) {
+    .container {
+        margin: 20px 12px;
+        padding: 22px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full, button {
+        grid-column: 1;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>Tailor<span>Booking.</span></header>
+
+<div class="container">
+
+<h1>Tailor Registration</h1>
+<p class="description">
+Register your tailoring business and connect with customers.
+</p>
+
+<form id="tailorForm" class="form-grid">
+
+<div class="group">
+<label>Tailor Name</label>
+<input type="text" id="name" required>
+</div>
+
+<div class="group">
+<label>Phone Number</label>
+<input type="tel" id="phone"
+pattern="[0-9]{10}" maxlength="10" required>
+</div>
+
+<div class="group">
+<label>Email Address</label>
+<input type="email" id="email" required>
+</div>
+
+<div class="group">
+<label>Experience (Years)</label>
+<input type="number" id="experience"
+min="0" required>
+</div>
+
+<div class="group">
+<label>Specialization</label>
+<select id="specialization" required>
+<option value="">Select Specialization</option>
+<option>Blouse Stitching</option>
+<option>Kurti Stitching</option>
+<option>Chudidar Stitching</option>
+<option>Men's Wear</option>
+<option>Alterations</option>
+<option>All Types</option>
+</select>
+</div>
+
+<div class="group">
+<label>Availability</label>
+<select id="availability" required>
+<option value="">Select Availability</option>
+<option>Available</option>
+<option>Busy</option>
+</select>
+</div>
+
+<div class="group">
+<label>Starting Stitching Price (₹)</label>
+<input type="number" id="price" min="0" required>
+</div>
+
+<div class="group">
+<label>Location</label>
+<input type="text" id="location" required>
+</div>
+
+<div class="group full">
+<label>About Your Tailoring Service</label>
+<textarea id="about"
+placeholder="Describe your tailoring services"></textarea>
+</div>
+
+<button type="submit">Register as Tailor</button>
+
+</form>
+</div>
+
+<script>
+document.getElementById("tailorForm")
+.addEventListener("submit", function(e) {
+
+    e.preventDefault();
+
+    const tailor = {
+        id: "TL-" + Date.now(),
+        name: document.getElementById("name").value.trim(),
+        phone: document.getElementById("phone").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        experience: document.getElementById("experience").value,
+        specialization: document.getElementById("specialization").value,
+        availability: document.getElementById("availability").value,
+        price: document.getElementById("price").value,
+        location: document.getElementById("location").value.trim(),
+        about: document.getElementById("about").value.trim()
+    };
+
+    const tailors = JSON.parse(
+        localStorage.getItem("tailorProfiles") || "[]"
+    );
+
+    tailors.push(tailor);
+
+    localStorage.setItem(
+        "tailorProfiles",
+        JSON.stringify(tailors)
+    );
+
+    alert("Tailor Registration Successful!");
+
+    this.reset();
+});
+</script>
+
+</body>
+</html>

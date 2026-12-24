@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tailor Portal | TailorBooking</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8f5ef;
+    color: #17243a;
+}
+
+header {
+    background: #17243a;
+    color: #d4b978;
+    text-align: center;
+    padding: 25px;
+}
+
+header p {
+    margin-top: 8px;
+}
+
+.container {
+    width: 92%;
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+.back {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #17243a;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.section {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    box-shadow: 0 3px 12px #00000012;
+}
+
+h2 {
+    margin-bottom: 18px;
+}
+
+.description {
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 7px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    font-family: Arial;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 75px;
+}
+
+.price-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.submit-btn {
+    background: #17243a;
+    color: #d4b978;
+    width: 100%;
+    font-size: 16px;
+}
+
+.edit-btn {
+    background: #17243a;
+    color: white;
+}
+
+.delete-btn {
+    background: #b83232;
+    color: white;
+}
+
+.tailor-card {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+    border-left: 5px solid #b69a5a;
+    box-shadow: 0 3px 10px #00000010;
+}
+
+.tailor-card h3 {
+    margin-bottom: 12px;
+}
+
+.tailor-card p {
+    margin: 10px 0;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.available {
+    color: green;
+    font-weight: bold;
+}
+
+.busy {
+    color: #c0392b;
+    font-weight: bold;
+}
+
+.price-list {
+    background: #f8f5ef;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 7px;
+}
+
+.price-list p {
+    margin: 8px 0;
+}
+
+.empty {
+    padding: 20px;
+    background: white;
+    border-radius: 8px;
+    color: #666;
+}
+
+footer {
+    background: #17243a;
+    color: #d4b978;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+@media(max-width:600px) {
+    .price-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>TailorBooking</h1>
+    <p>Tailor Registration & Availability Portal</p>
+</header>
+
+<div class="container">
+
+<a href="dashboard.html" class="back">← Back to Dashboard</a>
+
+<!-- TAILOR REGISTRATION -->
+
+<div class="section">
+
+<h2>I'm a Tailor</h2>
+
+<p class="description">
+Register your tailoring profile, update your availability
+and set prices for your stitching services.
+</p>
+
+<form id="tailorForm">
+
+<input type="hidden" id="editId">
+
+<label>Tailor Name</label>
+<input type="text" id="tailorName"
+placeholder="Enter your name" required>
+
+<label>Phone Number</label>
+<input type="tel" id="phone"
+placeholder="Enter phone number" required>
+
+<label>Email Address</label>
+<input type="email" id="email"
+placeholder="Enter email address" required>
+
+<label>Shop Name</label>
+<input type="text" id="shopName"
+placeholder="Enter shop name">
+
+<label>Shop Location</label>
+<input type="text" id="location"
+placeholder="Enter your location" required>
+
+<label>Specialization</label>
+<select id="specialization" required>
+<option value="">Select specialization</option>
+<option>Blouse Stitching</option>
+<option>Chudidar Stitching</option>
+<option>Saree Fall & Pico</option>
+<option>Lehenga Stitching</option>
+<option>All Types of Stitching</option>
+</select>
+
+<label>Current Availability</label>
+<select id="availability" required>
+<option value="Available">Available</option>
+<option value="Busy">Busy</option>
+</select>
+
+<label>Available From</label>
+<input type="time" id="availableFrom">
+
+<label>Available Until / Busy Until</label>
+<input type="time" id="availableUntil">
+
+<label>Additional Details</label>
+<textarea id="details"
+placeholder="Enter working days or other details"></textarea>
+
+<h2 style="margin-top:25px;">Set Garment Prices (₹)</h2>
+
+<p class="description">
+Enter your stitching charges for each garment.
+</p>
+
+<div class="price-grid">
+
+<div>
+<label>Blouse</label>
+<input type="number" min="0" id="blousePrice"
+placeholder="Example: 500" required>
+</div>
+
+<div>
+<label>Chudidar</label>
+<input type="number" min="0" id="chudidarPrice"
+placeholder="Example: 700" required>
+</div>
+
+<div>
+<label>Saree Fall & Pico</label>
+<input type="number" min="0" id="sareePrice"
+placeholder="Example: 200" required>
+</div>
+
+<div>
+<label>Lehenga</label>
+<input type="number" min="0" id="lehengaPrice"
+placeholder="Example: 1500" required>
+</div>
+
+</div>
+
+<button type="submit" class="submit-btn" id="submitBtn">
+Register as Tailor
+</button>
+
+<button type="button" id="resetBtn"
+style="background:#ddd;color:#17243a;width:100%;margin-top:10px;">
+Clear Form
+</button>
+
+</form>
+</div>
+
+<!-- TAILOR LIST -->
+
+<h2>Registered Tailors</h2>
+
+<p class="description">
+Customers can view tailor profiles, availability and stitching prices here.
+</p>
+
+<div id="tailorList"></div>
+
+</div>
+
+<footer>
+© 2026 TailorBooking. All Rights Reserved.
+</footer>
+
+<script>
+
+let tailors = JSON.parse(
+    localStorage.getItem("tailorProfiles") || "[]"
+);
+
+const form = document.getElementById("tailorForm");
+
+function saveTailors() {
+    localStorage.setItem(
+        "tailorProfiles",
+        JSON.stringify(tailors)
+    );
+}
+
+function escapeHTML(value) {
+    return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+// REGISTER OR UPDATE TAILOR
+
+form.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const editId = document.getElementById("editId").value;
+
+    const tailorData = {
+
+        id: editId || "TAILOR-" + Date.now(),
+
+        name: document.getElementById("tailorName").value.trim(),
+
+        phone: document.getElementById("phone").value.trim(),
+
+        email: document.getElementById("email").value.trim(),
+
+        shopName: document.getElementById("shopName").value.trim(),
+
+        location: document.getElementById("location").value.trim(),
+
+        specialization: document.getElementById("specialization").value,
+
+        availability: document.getElementById("availability").value,
+
+        availableFrom: document.getElementById("availableFrom").value,
+
+        availableUntil: document.getElementById("availableUntil").value,
+
+        details: document.getElementById("details").value.trim(),
+
+        prices: {
+
+            blouse: document.getElementById("blousePrice").value,
+
+            chudidar: document.getElementById("chudidarPrice").value,
+
+            saree: document.getElementById("sareePrice").value,
+
+            lehenga: document.getElementById("lehengaPrice").value
+
+        }
+
+    };
+
+    if (editId) {
+
+        const index = tailors.findIndex(t => t.id === editId);
+
+        if (index !== -1) {
+            tailors[index] = tailorData;
+        }
+
+        alert("Tailor details updated successfully!");
+
+    } else {
+
+        tailors.push(tailorData);
+
+        alert("Tailor registered successfully!");
+
+    }
+
+    saveTailors();
+
+    form.reset();
+
+    document.getElementById("editId").value = "";
+
+    document.getElementById("submitBtn").textContent =
+        "Register as Tailor";
+
+    displayTailors();
+
+});
+
+// DISPLAY TAILORS
+
+function displayTailors() {
+
+    const list = document.getElementById("tailorList");
+
+    list.innerHTML = "";
+
+    if (tailors.length === 0) {
+
+        list.innerHTML =
+            '<div class="empty">No tailors registered yet.</div>';
+
+        return;
+    }
+
+    tailors.forEach(tailor => {
+
+        const card = document.createElement("div");
+
+        card.className = "tailor-card";
+
+        const statusClass =
+            tailor.availability === "Available" ? "available" : "busy";
+
+        card.innerHTML = `
+
+            <h3>${escapeHTML(tailor.name)}</h3>
+
+            <p><b>Shop:</b> ${escapeHTML(tailor.shopName || "Not provided")}</p>
+
+            <p><b>Location:</b> ${escapeHTML(tailor.location)}</p>
+
+            <p><b>Specialization:</b> ${escapeHTML(tailor.specialization)}</p>
+
+            <p><b>Phone:</b> ${escapeHTML(tailor.phone)}</p>
+
+            <p><b>Email:</b> ${escapeHTML(tailor.email)}</p>
+
+            <p class="${statusClass}">
+                Availability: ${escapeHTML(tailor.availability)}
+            </p>
+
+            <p><b>Available From:</b>
+                ${escapeHTML(tailor.availableFrom || "Not specified")}
+            </p>
+
+            <p><b>Available Until / Busy Until:</b>
+                ${escapeHTML(tailor.availableUntil || "Not specified")}
+            </p>
+
+            <p><b>Details:</b> ${escapeHTML(tailor.details || "None")}</p>
+
+            <div class="price-list">
+
+                <h3>Garment Stitching Prices</h3>
+
+                <p>Blouse: ₹${escapeHTML(tailor.prices.blouse)}</p>
+
+                <p>Chudidar: ₹${escapeHTML(tailor.prices.chudidar)}</p>
+
+                <p>Saree Fall & Pico: ₹${escapeHTML(tailor.prices.saree)}</p>
+
+                <p>Lehenga: ₹${escapeHTML(tailor.prices.lehenga)}</p>
+
+            </div>
+
+            <button class="edit-btn"
+                onclick="editTailor('${tailor.id}')">
+                Edit Details
+            </button>
+
+            <button class="delete-btn"
+                onclick="deleteTailor('${tailor.id}')">
+                Delete Profile
+            </button>
+
+        `;
+
+        list.appendChild(card);
+
+    });
+
+}
+
+// EDIT TAILOR
+
+function editTailor(id) {
+
+    const tailor = tailors.find(t => t.id === id);
+
+    if (!tailor) return;
+
+    document.getElementById("editId").value = tailor.id;
+
+    document.getElementById("tailorName").value = tailor.name;
+
+    document.getElementById("phone").value = tailor.phone;
+
+    document.getElementById("email").value = tailor.email;
+
+    document.getElementById("shopName").value = tailor.shopName;
+
+    document.getElementById("location").value = tailor.location;
+
+    document.getElementById("specialization").value = tailor.specialization;
+
+    document.getElementById("availability").value = tailor.availability;
+
+    document.getElementById("availableFrom").value = tailor.availableFrom;
+
+    document.getElementById("availableUntil").value = tailor.availableUntil;
+
+    document.getElementById("details").value = tailor.details;
+
+    document.getElementById("blousePrice").value = tailor.prices.blouse;
+
+    document.getElementById("chudidarPrice").value = tailor.prices.chudidar;
+
+    document.getElementById("sareePrice").value = tailor.prices.saree;
+
+    document.getElementById("lehengaPrice").value = tailor.prices.lehenga;
+
+    document.getElementById("submitBtn").textContent =
+        "Update Tailor Details";
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+// DELETE TAILOR
+
+function deleteTailor(id) {
+
+    const confirmDelete = confirm(
+        "Are you sure you want to delete this tailor profile?"
+    );
+
+    if (confirmDelete) {
+
+        tailors = tailors.filter(t => t.id !== id);
+
+        saveTailors();
+
+        displayTailors();
+
+        alert("Tailor profile deleted.");
+
+    }
+
+}
+
+// CLEAR FORM
+
+document.getElementById("resetBtn").addEventListener("click", function() {
+
+    form.reset();
+
+    document.getElementById("editId").value = "";
+
+    document.getElementById("submitBtn").textContent =
+        "Register as Tailor";
+
+});
+
+// INITIAL DISPLAY
+
+displayTailors();
+
+</script>
+
+</body>
+</html>

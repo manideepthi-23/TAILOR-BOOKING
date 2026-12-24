@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customer Feedback | TailorBooking</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8f5ef;
+    color: #17243a;
+}
+
+header {
+    background: #17243a;
+    color: #d4b978;
+    text-align: center;
+    padding: 25px;
+}
+
+header h1 {
+    margin-bottom: 8px;
+}
+
+.container {
+    max-width: 650px;
+    width: 92%;
+    margin: 40px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #00000012;
+}
+
+.back {
+    display: inline-block;
+    margin-bottom: 22px;
+    color: #17243a;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+h2 {
+    margin-bottom: 15px;
+}
+
+.description {
+    color: #666;
+    line-height: 1.6;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+}
+
+textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+.stars {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.stars span {
+    font-size: 38px;
+    color: #ccc;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.stars span.active {
+    color: #d4a72c;
+}
+
+#ratingText {
+    margin-top: 8px;
+    color: #a17c27;
+    font-weight: bold;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 25px;
+    background: #17243a;
+    color: #d4b978;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.submit-btn:hover {
+    background: #263c5c;
+}
+
+/* Thank You Section */
+
+#thankYou {
+    display: none;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+.heart {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+#thankYou h2 {
+    color: #17243a;
+    font-size: 30px;
+}
+
+#thankYou p {
+    color: #666;
+    line-height: 1.8;
+    margin-top: 15px;
+}
+
+.thank-message {
+    color: #b69a5a !important;
+    font-weight: bold;
+    font-size: 17px;
+}
+
+.dashboard-btn {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 13px 25px;
+    background: #17243a;
+    color: #d4b978;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.dashboard-btn:hover {
+    background: #263c5c;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #777;
+    font-size: 13px;
+}
+
+@media(max-width: 500px) {
+    .container {
+        padding: 22px;
+    }
+
+    #thankYou h2 {
+        font-size: 26px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>TailorBooking</h1>
+    <p>We Value Your Feedback</p>
+</header>
+
+<div class="container">
+
+<a href="dashboard.html" class="back">← Back to Dashboard</a>
+
+<!-- Feedback Form -->
+
+<form id="feedbackForm">
+
+    <h2>Customer Feedback</h2>
+
+    <p class="description">
+        Share your experience with our tailoring services.
+        Your feedback helps us improve.
+    </p>
+
+    <label>Customer Name</label>
+    <input
+        type="text"
+        id="customerName"
+        placeholder="Enter your name"
+        required
+    >
+
+    <label>Email Address</label>
+    <input
+        type="email"
+        id="email"
+        placeholder="Enter your email"
+        required
+    >
+
+    <label>Order ID (Optional)</label>
+    <input
+        type="text"
+        id="orderId"
+        placeholder="Enter your order ID"
+    >
+
+    <label>Rate Our Service</label>
+
+    <div class="stars" id="stars">
+        <span data-value="1">★</span>
+        <span data-value="2">★</span>
+        <span data-value="3">★</span>
+        <span data-value="4">★</span>
+        <span data-value="5">★</span>
+    </div>
+
+    <p id="ratingText">Select your rating</p>
+
+    <label>Your Feedback</label>
+
+    <textarea
+        id="feedback"
+        placeholder="Write your valuable feedback here..."
+        required
+    ></textarea>
+
+    <button type="submit" class="submit-btn">
+        Submit Feedback
+    </button>
+
+</form>
+
+<!-- Thank You Message -->
+
+<div id="thankYou">
+
+    <div class="heart">❤️</div>
+
+    <h2>Thank You!</h2>
+
+    <p>
+        Thank you for sharing your valuable feedback!
+    </p>
+
+    <p class="thank-message">
+        Your opinion helps us improve our tailoring services.
+    </p>
+
+    <p>
+        We truly appreciate your support and trust.
+    </p>
+
+    <a href="dashboard.html" class="dashboard-btn">
+        Back to Dashboard
+    </a>
+
+</div>
+
+</div>
+
+<footer>
+    © 2026 TailorBooking. All Rights Reserved.
+</footer>
+
+<script>
+
+let selectedRating = 0;
+
+const stars = document.querySelectorAll("#stars span");
+const ratingText = document.getElementById("ratingText");
+
+// Star Rating
+
+stars.forEach(star => {
+
+    star.addEventListener("click", function() {
+
+        selectedRating = Number(this.dataset.value);
+
+        stars.forEach(item => {
+
+            item.classList.toggle(
+                "active",
+                Number(item.dataset.value) <= selectedRating
+            );
+
+        });
+
+        ratingText.textContent =
+            selectedRating + " out of 5 stars";
+
+    });
+
+});
+
+// Submit Feedback
+
+document.getElementById("feedbackForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    if (selectedRating === 0) {
+        alert("Please select a star rating.");
+        return;
+    }
+
+    const feedbackData = {
+
+        name: document.getElementById("customerName").value.trim(),
+
+        email: document.getElementById("email").value.trim(),
+
+        orderId: document.getElementById("orderId").value.trim(),
+
+        rating: selectedRating,
+
+        feedback: document.getElementById("feedback").value.trim(),
+
+        date: new Date().toLocaleString()
+
+    };
+
+    // Get existing feedback
+
+    let feedbackList = JSON.parse(
+        localStorage.getItem("tailorFeedback") || "[]"
+    );
+
+    // Add new feedback
+
+    feedbackList.push(feedbackData);
+
+    // Save feedback
+
+    localStorage.setItem(
+        "tailorFeedback",
+        JSON.stringify(feedbackList)
+    );
+
+    // Hide form and show Thank You
+
+    document.getElementById("feedbackForm").style.display = "none";
+
+    document.querySelector(".back").style.display = "none";
+
+    document.getElementById("thankYou").style.display = "block";
+
+});
+
+</script>
+
+</body>
+</html>

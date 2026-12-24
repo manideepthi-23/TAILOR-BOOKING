@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Orders | TailorBooking</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8f5ef;
+    color: #17243a;
+}
+
+header {
+    background: #17243a;
+    color: #d4b978;
+    padding: 22px;
+    text-align: center;
+}
+
+.container {
+    width: 92%;
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+.back {
+    display: inline-block;
+    margin-bottom: 22px;
+    color: #17243a;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+h2 {
+    margin-bottom: 20px;
+}
+
+.order-card {
+    background: white;
+    padding: 22px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px #00000012;
+}
+
+.order-card h3 {
+    color: #17243a;
+    margin-bottom: 15px;
+}
+
+.order-card p {
+    margin: 10px 0;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.section-title {
+    margin-top: 20px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #d4b978;
+    color: #17243a;
+}
+
+.status {
+    font-weight: bold;
+    color: #a17c27;
+}
+
+button {
+    padding: 10px 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 10px 7px 0 0;
+    font-weight: bold;
+}
+
+.edit {
+    background: #17243a;
+    color: white;
+}
+
+.cancel {
+    background: #b83232;
+    color: white;
+}
+
+.save {
+    background: #b69a5a;
+    color: white;
+}
+
+.close {
+    background: #ddd;
+    color: #17243a;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.edit-form {
+    display: none;
+    margin-top: 20px;
+    padding: 18px;
+    background: #f8f5ef;
+    border-radius: 8px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 11px;
+    margin-top: 7px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-family: Arial;
+    font-size: 14px;
+}
+
+textarea {
+    min-height: 75px;
+    resize: vertical;
+}
+
+.empty {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>My Orders</h1>
+</header>
+
+<div class="container">
+
+<a href="dashboard.html" class="back">← Back to Dashboard</a>
+
+<h2>Your Booking Details</h2>
+
+<div id="ordersContainer"></div>
+
+</div>
+
+<script>
+
+// Get bookings from localStorage
+let bookings = JSON.parse(
+    localStorage.getItem("tailorBookings") || "[]"
+);
+
+// Get measurements from localStorage
+let measurements = JSON.parse(
+    localStorage.getItem("tailorMeasurements") || "{}"
+);
+
+// Safely display text
+function safe(value) {
+    return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+// Save bookings
+function saveBookings() {
+    localStorage.setItem(
+        "tailorBookings",
+        JSON.stringify(bookings)
+    );
+}
+
+// Save measurements
+function saveMeasurements() {
+    localStorage.setItem(
+        "tailorMeasurements",
+        JSON.stringify(measurements)
+    );
+}
+
+// Display orders
+function displayOrders() {
+
+    const container = document.getElementById("ordersContainer");
+    container.innerHTML = "";
+
+    if (bookings.length === 0) {
+        container.innerHTML =
+            '<div class="empty">No orders found. Please book an appointment first.</div>';
+        return;
+    }
+
+    bookings.forEach((booking, index) => {
+
+        const card = document.createElement("div");
+        card.className = "order-card";
+
+        const status = booking.status || "Pending";
+        const cancelled = status.toLowerCase() === "cancelled";
+
+        card.innerHTML = `
+
+            <h3>Order ID: ${safe(booking.id || "N/A")}</h3>
+
+            <h3 class="section-title">Customer & Booking Details</h3>
+
+            <p><b>Name:</b> ${safe(booking.name || booking.fullName || "N/A")}</p>
+            <p><b>Email:</b> ${safe(booking.email || "N/A")}</p>
+            <p><b>Phone:</b> ${safe(booking.phone || booking.phoneNumber || "N/A")}</p>
+            <p><b>Category:</b> ${safe(booking.category || booking.garmentType || "N/A")}</p>
+            <p><b>Service:</b> ${safe(booking.service || "N/A")}</p>
+            <p><b>Appointment Date:</b> ${safe(booking.date || "N/A")}</p>
+            <p><b>Appointment Time:</b> ${safe(booking.time || "N/A")}</p>
+            <p><b>Requirements:</b> ${safe(booking.requirements || booking.additionalRequirements || "None")}</p>
+
+            <h3 class="section-title">Customer Measurements</h3>
+
+            <p><b>Garment Type:</b> ${safe(measurements.garmentType || "N/A")}</p>
+            <p><b>Shoulder:</b> ${safe(measurements.shoulder || "N/A")}</p>
+            <p><b>Chest / Bust:</b> ${safe(measurements.chest || measurements.bust || "N/A")}</p>
+            <p><b>Waist:</b> ${safe(measurements.waist || "N/A")}</p>
+            <p><b>Hip:</b> ${safe(measurements.hip || "N/A")}</p>
+            <p><b>Sleeve Length:</b> ${safe(measurements.sleeve || measurements.sleeveLength || "N/A")}</p>
+            <p><b>Garment Length:</b> ${safe(measurements.length || measurements.garmentLength || "N/A")}</p>
+            <p><b>Notes:</b> ${safe(measurements.notes || measurements.additionalNotes || "None")}</p>
+
+            <p class="status">Status: ${safe(status)}</p>
+
+            <button class="edit" onclick="showEdit(${index})"
+                ${cancelled ? "disabled" : ""}>
+                Edit Order & Measurements
+            </button>
+
+            <button class="cancel" onclick="cancelOrder(${index})"
+                ${cancelled ? "disabled" : ""}>
+                Cancel Order
+            </button>
+
+            <div class="edit-form" id="editForm${index}">
+
+                <h3>Edit Booking Details</h3>
+
+                <label>Customer Name</label>
+                <input id="name${index}" value="${safe(booking.name || booking.fullName || "")}">
+
+                <label>Phone Number</label>
+                <input type="tel" id="phone${index}" value="${safe(booking.phone || booking.phoneNumber || "")}">
+
+                <label>Service</label>
+                <input id="service${index}" value="${safe(booking.service || "")}">
+
+                <label>Appointment Date</label>
+                <input type="date" id="date${index}" value="${safe(booking.date || "")}">
+
+                <label>Appointment Time</label>
+                <input type="time" id="time${index}" value="${safe(booking.time || "")}">
+
+                <label>Requirements</label>
+                <textarea id="requirements${index}">${safe(booking.requirements || booking.additionalRequirements || "")}</textarea>
+
+                <h3 class="section-title">Edit Measurements</h3>
+
+                <label>Garment Type</label>
+                <input id="garmentType${index}" value="${safe(measurements.garmentType || "")}">
+
+                <label>Shoulder</label>
+                <input type="number" step="any" id="shoulder${index}" value="${safe(measurements.shoulder || "")}">
+
+                <label>Chest / Bust</label>
+                <input type="number" step="any" id="chest${index}" value="${safe(measurements.chest || measurements.bust || "")}">
+
+                <label>Waist</label>
+                <input type="number" step="any" id="waist${index}" value="${safe(measurements.waist || "")}">
+
+                <label>Hip</label>
+                <input type="number" step="any" id="hip${index}" value="${safe(measurements.hip || "")}">
+
+                <label>Sleeve Length</label>
+                <input type="number" step="any" id="sleeve${index}" value="${safe(measurements.sleeve || measurements.sleeveLength || "")}">
+
+                <label>Garment Length</label>
+                <input type="number" step="any" id="length${index}" value="${safe(measurements.length || measurements.garmentLength || "")}">
+
+                <label>Measurement Notes</label>
+                <textarea id="notes${index}">${safe(measurements.notes || measurements.additionalNotes || "")}</textarea>
+
+                <button class="save" onclick="saveEdit(${index})">
+                    Save Changes
+                </button>
+
+                <button class="close" onclick="hideEdit(${index})">
+                    Close
+                </button>
+
+            </div>
+        `;
+
+        container.appendChild(card);
+
+    });
+}
+
+// Show edit form
+function showEdit(index) {
+    document.getElementById("editForm" + index).style.display = "block";
+}
+
+// Hide edit form
+function hideEdit(index) {
+    document.getElementById("editForm" + index).style.display = "none";
+}
+
+// Save edited details
+function saveEdit(index) {
+
+    if ((bookings[index].status || "").toLowerCase() === "cancelled") {
+        alert("Cancelled orders cannot be edited.");
+        return;
+    }
+
+    const name = document.getElementById("name" + index).value.trim();
+    const phone = document.getElementById("phone" + index).value.trim();
+    const service = document.getElementById("service" + index).value.trim();
+    const date = document.getElementById("date" + index).value;
+    const time = document.getElementById("time" + index).value;
+    const requirements = document.getElementById("requirements" + index).value.trim();
+
+    if (!name || !phone || !service || !date || !time) {
+        alert("Please fill all required booking details.");
+        return;
+    }
+
+    // Update booking
+    bookings[index].name = name;
+    bookings[index].phone = phone;
+    bookings[index].service = service;
+    bookings[index].date = date;
+    bookings[index].time = time;
+    bookings[index].requirements = requirements;
+
+    // Update measurements
+    measurements.garmentType =
+        document.getElementById("garmentType" + index).value.trim();
+
+    measurements.shoulder =
+        document.getElementById("shoulder" + index).value;
+
+    measurements.chest =
+        document.getElementById("chest" + index).value;
+
+    measurements.waist =
+        document.getElementById("waist" + index).value;
+
+    measurements.hip =
+        document.getElementById("hip" + index).value;
+
+    measurements.sleeve =
+        document.getElementById("sleeve" + index).value;
+
+    measurements.length =
+        document.getElementById("length" + index).value;
+
+    measurements.notes =
+        document.getElementById("notes" + index).value.trim();
+
+    saveBookings();
+    saveMeasurements();
+
+    alert("Order and measurements updated successfully!");
+
+    displayOrders();
+}
+
+// Cancel order
+function cancelOrder(index) {
+
+    if ((bookings[index].status || "").toLowerCase() === "cancelled") {
+        return;
+    }
+
+    const answer = confirm(
+        "Are you sure you want to cancel this order?"
+    );
+
+    if (answer) {
+
+        bookings[index].status = "Cancelled";
+
+        saveBookings();
+
+        alert("Your order has been cancelled successfully!");
+
+        displayOrders();
+    }
+}
+
+// Initial display
+displayOrders();
+
+</script>
+
+</body>
+</html>

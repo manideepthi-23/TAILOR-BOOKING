@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tailor Dashboard | TailorBooking</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8f5ef;
+    color: #17243a;
+}
+
+header {
+    background: #17243a;
+    color: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h2 span {
+    color: #d4b978;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+}
+
+.container {
+    padding: 35px 7%;
+}
+
+.welcome {
+    background: #17243a;
+    color: white;
+    padding: 30px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.welcome h1 {
+    margin-bottom: 10px;
+    font-family: Georgia, serif;
+}
+
+.welcome p {
+    color: #eee;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px #00000010;
+}
+
+.card h3 {
+    color: #777;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.card h2 {
+    font-size: 30px;
+    color: #b69a5a;
+}
+
+.section {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    overflow-x: auto;
+}
+
+.section h2 {
+    font-family: Georgia, serif;
+    margin-bottom: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 850px;
+}
+
+th, td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+
+th {
+    background: #17243a;
+    color: white;
+}
+
+select {
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.profile p {
+    margin: 12px 0;
+    color: #555;
+}
+
+.profile strong {
+    color: #17243a;
+}
+
+button {
+    padding: 10px 16px;
+    border: none;
+    background: #17243a;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #b69a5a;
+}
+
+.status-box {
+    margin-top: 18px;
+}
+
+.status-box select {
+    margin-left: 10px;
+}
+
+@media(max-width:700px) {
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        padding: 20px 4%;
+    }
+
+    header {
+        padding: 18px 4%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2>Tailor<span>Booking.</span></h2>
+    <a href="index.html">Home</a>
+</header>
+
+<div class="container">
+
+<div class="welcome">
+    <h1>Welcome, <span id="tailorName">Tailor</span>!</h1>
+    <p>Manage your customer orders and tailoring services.</p>
+</div>
+
+<div class="stats">
+
+    <div class="card">
+        <h3>Total Orders</h3>
+        <h2 id="totalOrders">0</h2>
+    </div>
+
+    <div class="card">
+        <h3>Pending Orders</h3>
+        <h2 id="pendingOrders">0</h2>
+    </div>
+
+    <div class="card">
+        <h3>Completed Orders</h3>
+        <h2 id="completedOrders">0</h2>
+    </div>
+
+</div>
+
+<div class="section profile">
+    <h2>My Tailor Profile</h2>
+
+    <div id="profileDetails">
+        No tailor profile found. Please register first.
+    </div>
+
+    <div class="status-box">
+        <strong>Update Availability:</strong>
+
+        <select id="availability">
+            <option>Available</option>
+            <option>Busy</option>
+        </select>
+
+        <button onclick="updateAvailability()">Update</button>
+    </div>
+</div>
+
+<div class="section">
+    <h2>Customer Orders</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>Customer</th>
+                <th>Phone</th>
+                <th>Service</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody id="ordersTable"></tbody>
+    </table>
+</div>
+
+<div class="section">
+    <h2>Customer Measurements</h2>
+
+    <div id="measurementDetails">
+        No measurements available.
+    </div>
+</div>
+
+</div>
+
+<script>
+const tailors = JSON.parse(
+    localStorage.getItem("tailorProfiles") || "[]"
+);
+
+const bookings = JSON.parse(
+    localStorage.getItem("tailorBookings") || "[]"
+);
+
+const measurements = JSON.parse(
+    localStorage.getItem("tailorMeasurements") || "{}"
+);
+
+const tailor = tailors[tailors.length - 1];
+
+if (tailor) {
+
+    document.getElementById("tailorName").textContent =
+        tailor.name;
+
+    document.getElementById("profileDetails").innerHTML = `
+        <p><strong>Name:</strong> ${safe(tailor.name)}</p>
+        <p><strong>Phone:</strong> ${safe(tailor.phone)}</p>
+        <p><strong>Email:</strong> ${safe(tailor.email)}</p>
+        <p><strong>Experience:</strong> ${safe(tailor.experience)} years</p>
+        <p><strong>Specialization:</strong> ${safe(tailor.specialization)}</p>
+        <p><strong>Price:</strong> ₹${safe(tailor.price)}</p>
+        <p><strong>Location:</strong> ${safe(tailor.location)}</p>
+        <p><strong>About:</strong> ${safe(tailor.about || "Not provided")}</p>
+    `;
+
+    document.getElementById("availability").value =
+        tailor.availability;
+}
+
+function safe(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+function updateAvailability() {
+
+    if (!tailor) {
+        alert("Please register as a tailor first.");
+        return;
+    }
+
+    tailor.availability =
+        document.getElementById("availability").value;
+
+    localStorage.setItem(
+        "tailorProfiles",
+        JSON.stringify(tailors)
+    );
+
+    alert("Availability Updated Successfully!");
+}
+
+function displayOrders() {
+
+    const table = document.getElementById("ordersTable");
+
+    table.innerHTML = "";
+
+    bookings.forEach((booking, index) => {
+
+        const row = document.createElement("tr");
+
+        const values = [
+            booking.id,
+            booking.name || booking.fullName,
+            booking.phone || booking.phoneNumber,
+            booking.service,
+            booking.date,
+            booking.time
+        ];
+
+        values.forEach(value => {
+            const cell = document.createElement("td");
+            cell.textContent = value || "-";
+            row.appendChild(cell);
+        });
+
+        const statusCell = document.createElement("td");
+        const select = document.createElement("select");
+
+        ["Pending", "In Progress", "Completed", "Cancelled"]
+        .forEach(status => {
+            const option = document.createElement("option");
+            option.value = status;
+            option.textContent = status;
+            select.appendChild(option);
+        });
+
+        select.value = booking.status || "Pending";
+
+        select.addEventListener("change", () => {
+
+            bookings[index].status = select.value;
+
+            localStorage.setItem(
+                "tailorBookings",
+                JSON.stringify(bookings)
+            );
+
+            updateStats();
+            alert("Order status updated!");
+        });
+
+        statusCell.appendChild(select);
+        row.appendChild(statusCell);
+        table.appendChild(row);
+    });
+}
+
+function updateStats() {
+
+    document.getElementById("totalOrders").textContent =
+        bookings.filter(b => b.status !== "Cancelled").length;
+
+    document.getElementById("pendingOrders").textContent =
+        bookings.filter(b => b.status === "Pending").length;
+
+    document.getElementById("completedOrders").textContent =
+        bookings.filter(b => b.status === "Completed").length;
+}
+
+function displayMeasurements() {
+
+    const box = document.getElementById("measurementDetails");
+
+    if (!Object.keys(measurements).length) {
+        box.textContent = "No measurements available.";
+        return;
+    }
+
+    const details = [
+        ["Garment Type", measurements.garmentType],
+        ["Shoulder", measurements.shoulder],
+        ["Chest / Bust", measurements.chest || measurements.bust],
+        ["Waist", measurements.waist],
+        ["Hip", measurements.hip],
+        ["Sleeve", measurements.sleeve || measurements.sleeveLength],
+        ["Length", measurements.length || measurements.garmentLength],
+        ["Notes", measurements.notes || measurements.additionalNotes]
+    ];
+
+    details.forEach(([label, value]) => {
+        const p = document.createElement("p");
+        const strong = document.createElement("strong");
+        strong.textContent = label + ": ";
+        p.appendChild(strong);
+        p.appendChild(document.createTextNode(value || "-"));
+        box.appendChild(p);
+    });
+}
+
+displayOrders();
+updateStats();
+displayMeasurements();
+</script>
+
+</body>
+</html>

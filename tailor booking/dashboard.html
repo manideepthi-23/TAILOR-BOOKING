@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dashboard | TailorBooking</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8f5ef;
+    color: #17243a;
+}
+
+header {
+    background: #17243a;
+    color: #d4b978;
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+header h1 {
+    font-size: 25px;
+}
+
+header p {
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.layout {
+    display: flex;
+    min-height: calc(100vh - 75px);
+}
+
+.sidebar {
+    width: 245px;
+    background: #17243a;
+    padding: 25px 15px;
+    flex-shrink: 0;
+}
+
+.sidebar h3 {
+    color: #d4b978;
+    margin: 10px 12px 22px;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 14px 15px;
+    margin: 7px 0;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.sidebar a:hover {
+    background: #b69a5a;
+    color: #17243a;
+}
+
+.main {
+    flex: 1;
+    padding: 30px;
+    min-width: 0;
+}
+
+.welcome {
+    background: linear-gradient(120deg, #17243a, #354b6b);
+    color: white;
+    padding: 35px;
+    border-radius: 12px;
+    margin-bottom: 28px;
+}
+
+.welcome h2 {
+    color: #d4b978;
+    margin-bottom: 12px;
+    font-size: 27px;
+}
+
+.welcome p {
+    line-height: 1.7;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+    padding: 23px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px #00000010;
+    border-bottom: 4px solid #b69a5a;
+}
+
+.stat-card h3 {
+    color: #777;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.stat-card p {
+    font-size: 30px;
+    font-weight: bold;
+    color: #17243a;
+}
+
+.section-title {
+    margin-bottom: 18px;
+}
+
+.services {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.service-card {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px #00000010;
+    transition: 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-4px);
+}
+
+.service-card .emoji {
+    font-size: 30px;
+    margin-bottom: 13px;
+}
+
+.service-card h3 {
+    margin-bottom: 10px;
+    color: #17243a;
+}
+
+.service-card p {
+    color: #666;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.service-card a {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 10px 15px;
+    background: #17243a;
+    color: #d4b978;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.recent {
+    margin-top: 30px;
+    background: white;
+    padding: 23px;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px #00000010;
+}
+
+.recent h2 {
+    margin-bottom: 18px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 500px;
+}
+
+th, td {
+    padding: 13px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+th {
+    background: #17243a;
+    color: #d4b978;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+.empty {
+    color: #777;
+    padding: 15px 0;
+}
+
+.info {
+    margin-top: 25px;
+    padding: 20px;
+    background: #eee7d8;
+    border-left: 5px solid #b69a5a;
+    border-radius: 6px;
+    line-height: 1.7;
+}
+
+footer {
+    background: #17243a;
+    color: #d4b978;
+    text-align: center;
+    padding: 18px;
+}
+
+@media(max-width:900px) {
+    .sidebar {
+        width: 200px;
+    }
+
+    .services {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width:650px) {
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        padding: 12px;
+    }
+
+    .sidebar h3 {
+        margin-bottom: 10px;
+    }
+
+    .sidebar a {
+        display: inline-block;
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    .main {
+        padding: 18px;
+    }
+
+    .services {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome {
+        padding: 24px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div>
+        <h1>TailorBooking</h1>
+        <p>Customer Dashboard</p>
+    </div>
+</header>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <h3>MAIN MENU</h3>
+
+    <a href="dashboard.html">🏠 Dashboard</a>
+
+    <a href="booking.html">📅 Book Appointment</a>
+
+    <a href="measurements.html">📏 My Measurements</a>
+
+    <a href="orders.html">📦 My Orders</a>
+
+    <a href="delivery.html">🚚 Delivery Status</a>
+
+    <a href="feedback.html">⭐ Feedback</a>
+
+    <a href="tailors.html">🧵 Tailor Portal</a>
+
+    <a href="index.html">🌐 Home</a>
+
+    <a href="#" onclick="logout()">🚪 Logout</a>
+
+</aside>
+
+<!-- MAIN CONTENT -->
+
+<main class="main">
+
+    <section class="welcome">
+
+        <h2>Welcome to TailorBooking!</h2>
+
+        <p>
+            Manage your tailoring appointments, measurements,
+            orders and delivery details in one place.
+        </p>
+
+        <p>
+            Every Stitch. Made for You.
+        </p>
+
+    </section>
+
+    <!-- STATISTICS -->
+
+    <div class="stats">
+
+        <div class="stat-card">
+            <h3>Total Bookings</h3>
+            <p id="totalBookings">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Pending Orders</h3>
+            <p id="pendingOrders">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Completed Orders</h3>
+            <p id="completedOrders">0</p>
+        </div>
+
+    </div>
+
+    <!-- SERVICES -->
+
+    <h2 class="section-title">Our Services</h2>
+
+    <div class="services">
+
+        <div class="service-card">
+            <div class="emoji">📅</div>
+            <h3>Book Appointment</h3>
+            <p>Book your tailoring appointment easily.</p>
+            <a href="booking.html">Book Now</a>
+        </div>
+
+        <div class="service-card">
+            <div class="emoji">📏</div>
+            <h3>Measurements</h3>
+            <p>Save and manage your garment measurements.</p>
+            <a href="measurements.html">View Details</a>
+        </div>
+
+        <div class="service-card">
+            <div class="emoji">📦</div>
+            <h3>My Orders</h3>
+            <p>View, edit and cancel your tailoring orders.</p>
+            <a href="orders.html">View Orders</a>
+        </div>
+
+        <div class="service-card">
+            <div class="emoji">🚚</div>
+            <h3>Delivery Status</h3>
+            <p>Check the progress of your tailoring orders.</p>
+            <a href="delivery.html">Track Order</a>
+        </div>
+
+        <div class="service-card">
+            <div class="emoji">⭐</div>
+            <h3>Customer Feedback</h3>
+            <p>Share your experience and rate our services.</p>
+            <a href="feedback.html">Give Feedback</a>
+        </div>
+
+        <div class="service-card">
+            <div class="emoji">🧵</div>
+            <h3>Tailor Portal</h3>
+            <p>Register as a tailor, manage availability and set garment prices.</p>
+            <a href="tailors.html">Tailor Portal</a>
+        </div>
+
+    </div>
+
+    <!-- RECENT BOOKINGS -->
+
+    <div class="recent">
+
+        <h2>Recent Bookings</h2>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Service</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="recentBookings"></tbody>
+
+            </table>
+
+        </div>
+
+        <p id="noBookings" class="empty">
+            No bookings available yet.
+        </p>
+
+    </div>
+
+    <div class="info">
+
+        <h3>Welcome to TailorBooking!</h3>
+
+        <p>
+            Book appointments, manage your measurements,
+            explore tailor services, compare garment prices
+            and track your orders conveniently.
+        </p>
+
+    </div>
+
+</main>
+
+</div>
+
+<footer>
+    <p>© 2026 TailorBooking. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+// LOAD BOOKINGS
+
+function loadDashboard() {
+
+    const bookings = JSON.parse(
+        localStorage.getItem("tailorBookings") || "[]"
+    );
+
+    const total = bookings.length;
+
+    const pending = bookings.filter(
+        b => (b.status || "Pending").toLowerCase() === "pending"
+    ).length;
+
+    const completed = bookings.filter(
+        b => (b.status || "").toLowerCase() === "completed"
+    ).length;
+
+    document.getElementById("totalBookings").textContent = total;
+
+    document.getElementById("pendingOrders").textContent = pending;
+
+    document.getElementById("completedOrders").textContent = completed;
+
+    // RECENT BOOKINGS
+
+    const tbody = document.getElementById("recentBookings");
+
+    const noBookings = document.getElementById("noBookings");
+
+    tbody.innerHTML = "";
+
+    if (total === 0) {
+
+        noBookings.style.display = "block";
+
+    } else {
+
+        noBookings.style.display = "none";
+
+        bookings.slice(-5).reverse().forEach(booking => {
+
+            const row = document.createElement("tr");
+
+            const values = [
+                booking.id || "N/A",
+                booking.service || "N/A",
+                booking.date || "N/A",
+                booking.status || "Pending"
+            ];
+
+            values.forEach(value => {
+
+                const cell = document.createElement("td");
+
+                cell.textContent = value;
+
+                row.appendChild(cell);
+
+            });
+
+            tbody.appendChild(row);
+
+        });
+
+    }
+
+}
+
+// LOGOUT
+
+function logout() {
+
+    const answer = confirm(
+        "Are you sure you want to logout?"
+    );
+
+    if (answer) {
+        window.location.href = "login.html";
+    }
+
+}
+
+// INITIAL LOAD
+
+loadDashboard();
+
+</script>
+
+</body>
+</html>

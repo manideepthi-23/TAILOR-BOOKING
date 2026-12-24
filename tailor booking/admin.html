@@ -1,0 +1,418 @@
+<!DOCTYPE html><html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | TailorBooking</title><style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: Arial, sans-serif;
+        background: #f8f5ef;
+        color: #17243a;
+    }
+
+    header {
+        background: #17243a;
+        padding: 20px 6%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    header h2 {
+        color: #d4b978;
+    }
+
+    nav {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        flex-wrap: wrap;
+    }
+
+    nav a {
+        color: white;
+        text-decoration: none;
+        font-size: 14px;
+    }
+
+    nav a:hover {
+        color: #d4b978;
+    }
+
+    .logout {
+        border: 1px solid #d4b978;
+        padding: 9px 15px;
+        border-radius: 5px;
+    }
+
+    .container {
+        max-width: 1150px;
+        margin: 45px auto;
+        padding: 20px;
+    }
+
+    .back-link {
+        color: #17243a;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .heading {
+        margin: 30px 0;
+    }
+
+    .eyebrow {
+        color: #b69a5a;
+        font-weight: bold;
+        letter-spacing: 2px;
+        margin-bottom: 12px;
+    }
+
+    h1 {
+        font-size: 36px;
+        margin-bottom: 12px;
+    }
+
+    .subtitle {
+        color: #777;
+    }
+
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+        margin: 30px 0;
+    }
+
+    .stat-card {
+        background: white;
+        padding: 28px;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        border-top: 4px solid #b69a5a;
+    }
+
+    .stat-card h3 {
+        font-size: 15px;
+        color: #777;
+        margin-bottom: 18px;
+    }
+
+    .stat-card p {
+        font-size: 32px;
+        font-weight: bold;
+        color: #17243a;
+    }
+
+    .section-card {
+        background: white;
+        padding: 28px;
+        border-radius: 12px;
+        margin-top: 25px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    }
+
+    .section-card h2 {
+        margin-bottom: 22px;
+        font-size: 22px;
+    }
+
+    .table-wrapper {
+        overflow-x: auto;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 600px;
+    }
+
+    th {
+        background: #17243a;
+        color: #d4b978;
+        padding: 15px;
+        text-align: left;
+    }
+
+    td {
+        padding: 15px;
+        border-bottom: 1px solid #eee;
+    }
+
+    .status {
+        background: #fff1d5;
+        color: #805d1c;
+        padding: 6px 10px;
+        border-radius: 5px;
+        font-size: 13px;
+    }
+
+    .empty {
+        text-align: center;
+        color: #777;
+        padding: 25px;
+    }
+
+    .quick-links {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+    }
+
+    .quick-links a {
+        display: block;
+        padding: 20px;
+        text-align: center;
+        background: #f8f5ef;
+        color: #17243a;
+        text-decoration: none;
+        font-weight: bold;
+        border: 1px solid #e5dcc8;
+        border-radius: 8px;
+        transition: 0.3s;
+    }
+
+    .quick-links a:hover {
+        background: #17243a;
+        color: #d4b978;
+    }
+
+    footer {
+        background: #17243a;
+        color: white;
+        text-align: center;
+        padding: 22px;
+        margin-top: 60px;
+    }
+
+    footer span {
+        color: #d4b978;
+    }
+
+    @media(max-width: 700px) {
+        .stats {
+            grid-template-columns: 1fr;
+        }
+
+        .quick-links {
+            grid-template-columns: 1fr;
+        }
+
+        h1 {
+            font-size: 29px;
+        }
+
+        header {
+            padding: 18px 5%;
+        }
+    }
+</style>
+
+</head><body><header>
+    <h2>TailorBooking</h2><nav>
+    <a href="index.html">Home</a>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="orders.html">Orders</a>
+    <a href="login.html" class="logout">Logout</a>
+</nav>
+
+</header><main class="container"><a href="index.html" class="back-link">← Back to Home</a>
+
+<div class="heading">
+    <p class="eyebrow">ADMINISTRATION</p>
+    <h1>Admin Dashboard</h1>
+    <p class="subtitle">
+        Manage your tailoring business efficiently.
+    </p>
+</div>
+
+<section class="stats">
+
+    <div class="stat-card">
+        <h3>Total Bookings</h3>
+        <p id="totalBookings">0</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Pending Orders</h3>
+        <p id="pendingOrders">0</p>
+    </div>
+
+    <div class="stat-card">
+        <h3>Completed Orders</h3>
+        <p id="completedOrders">0</p>
+    </div>
+
+</section>
+
+<section class="section-card">
+
+    <h2>Manage Appointments & Orders</h2>
+
+    <div class="table-wrapper">
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Service</th>
+                    <th>Appointment</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody id="adminOrders"></tbody>
+
+        </table>
+    </div>
+
+    <p class="empty" id="emptyMessage">
+        No bookings available yet.
+    </p>
+
+</section>
+
+<section class="section-card">
+
+    <h2>Quick Management</h2>
+
+    <div class="quick-links">
+        <a href="booking.html">Manage Bookings</a>
+        <a href="measurements.html">Measurements</a>
+        <a href="orders.html">View Orders</a>
+    </div>
+
+</section>
+<section class="section-card">  
+    <h2>Customer Measurements</h2><div class="table-wrapper">  
+    <table>  
+        <thead>  
+            <tr>  
+                <th>Measurement</th>  
+                <th>Value (inches)</th>  
+            </tr>  
+        </thead>  
+        <tbody id="measurementDetails"></tbody>  
+    </table>  
+</div>  <p class="empty" id="noMeasurements">  
+    No measurements saved yet.  
+</p>  </section>  
+
+</main><footer>
+    <p>© 2026 <span>TailorBooking</span>. Every Stitch, Made for You.</p>
+</footer><script>
+
+    const bookings = JSON.parse(
+        localStorage.getItem("tailorBookings") || "[]"
+    );
+
+    const table = document.getElementById("adminOrders");
+    const emptyMessage = document.getElementById("emptyMessage");
+
+    let pendingCount = 0;
+    let completedCount = 0;
+
+    bookings.forEach(function(booking) {
+
+        const status = booking.status || "Pending";
+
+        if (status.toLowerCase() === "pending") {
+            pendingCount++;
+        }
+
+        if (status.toLowerCase() === "completed") {
+            completedCount++;
+        }
+
+        const row = document.createElement("tr");
+
+        const details = [
+            booking.id || "-",
+            booking.name || "-",
+            booking.service || "-",
+            (booking.date || "-") + " | " + (booking.time || "-"),
+            status
+        ];
+
+        details.forEach(function(item, index) {
+
+            const cell = document.createElement("td");
+
+            if (index === 4) {
+                const statusLabel = document.createElement("span");
+                statusLabel.className = "status";
+                statusLabel.textContent = item;
+                cell.appendChild(statusLabel);
+            } else {
+                cell.textContent = item;
+            }
+
+            row.appendChild(cell);
+
+        });
+
+        table.appendChild(row);
+
+    });
+
+    document.getElementById("totalBookings").textContent =
+        bookings.length;
+
+    document.getElementById("pendingOrders").textContent =
+        pendingCount;
+
+    document.getElementById("completedOrders").textContent =
+        completedCount;
+
+    if (bookings.length > 0) {
+        emptyMessage.style.display = "none";
+    }
+    const measurements = JSON.parse(
+    localStorage.getItem("tailorMeasurements") || "null"
+);
+
+const measurementTable =
+    document.getElementById("measurementDetails");
+
+const noMeasurements =
+    document.getElementById("noMeasurements");
+
+if (measurements) {
+
+    const details = [
+        ["Garment Type", measurements.garment],
+        ["Shoulder", measurements.shoulder],
+        ["Chest / Bust", measurements.chest],
+        ["Waist", measurements.waist],
+        ["Hip", measurements.hip],
+        ["Sleeve Length", measurements.sleeve],
+        ["Garment Length", measurements.length],
+        ["Additional Notes", measurements.notes || "-"]
+    ];
+
+    details.forEach(function(item) {
+
+        const row = document.createElement("tr");
+
+        item.forEach(function(value) {
+            const cell = document.createElement("td");
+            cell.textContent = value || "-";
+            row.appendChild(cell);
+        });
+
+        measurementTable.appendChild(row);
+    });
+
+    noMeasurements.style.display = "none";
+}
+
+</script></body>
+</html>

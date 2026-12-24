@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delivery Status | TailorBooking</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8f5ef;
+    color: #17243a;
+}
+
+header {
+    background: #17243a;
+    color: white;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #d4b978;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+}
+
+.container {
+    max-width: 850px;
+    margin: 50px auto;
+    padding: 20px;
+}
+
+h1 {
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #777;
+    margin-bottom: 30px;
+}
+
+.delivery-card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+}
+
+.delivery-card h2 {
+    margin-bottom: 20px;
+}
+
+.order-info {
+    background: #f8f5ef;
+    padding: 18px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    line-height: 2;
+}
+
+.timeline {
+    margin: 25px 0;
+}
+
+.step {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 25px;
+    align-items: flex-start;
+}
+
+.circle {
+    width: 25px;
+    height: 25px;
+    background: #ddd;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.step.completed .circle {
+    background: #b49a65;
+}
+
+.step h3 {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.step p {
+    color: #777;
+    font-size: 13px;
+}
+
+.status {
+    background: #fff4d9;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 20px;
+    color: #72551e;
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #777;
+}
+
+@media(max-width:600px) {
+    header {
+        padding: 18px 5%;
+    }
+
+    .container {
+        margin: 25px auto;
+    }
+
+    .delivery-card {
+        padding: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Tailor<span>Booking.</span></div>
+    <a href="dashboard.html">← Dashboard</a>
+</header>
+
+<div class="container">
+
+    <h1>Delivery Status</h1>
+
+    <p class="subtitle">
+        Track your tailoring order progress.
+    </p>
+
+    <div class="delivery-card">
+
+        <h2>Order Tracking</h2>
+
+        <div class="order-info">
+            <p><b>Order ID:</b> <span id="orderId">--</span></p>
+            <p><b>Service:</b> <span id="service">--</span></p>
+            <p><b>Appointment Date:</b> <span id="date">--</span></p>
+        </div>
+
+        <h2>Order Progress</h2>
+
+        <div class="timeline">
+
+            <div class="step completed">
+                <div class="circle"></div>
+                <div>
+                    <h3>Booking Received</h3>
+                    <p>Your booking has been submitted.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="circle"></div>
+                <div>
+                    <h3>Stitching in Progress</h3>
+                    <p>Your tailoring work is in progress.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="circle"></div>
+                <div>
+                    <h3>Ready for Delivery</h3>
+                    <p>Your order is ready.</p>
+                </div>
+            </div>
+
+            <div class="step">
+                <div class="circle"></div>
+                <div>
+                    <h3>Delivered</h3>
+                    <p>Your order has been delivered.</p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="status" id="status">
+            Status: Waiting for order
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+    © 2026 TailorBooking. All Rights Reserved.
+</footer>
+
+<script>
+let bookings = JSON.parse(
+    localStorage.getItem("tailorBookings")
+) || [];
+
+if (bookings.length > 0) {
+
+    let booking = bookings[bookings.length - 1];
+
+    document.getElementById("orderId").textContent =
+        booking.id || "Not Available";
+
+    document.getElementById("service").textContent =
+        booking.service || "Not Available";
+
+    document.getElementById("date").textContent =
+        booking.date || "Not Available";
+
+    document.getElementById("status").textContent =
+        "Status: " + (booking.status || "Pending");
+
+}
+</script>
+
+</body>
+</html>
